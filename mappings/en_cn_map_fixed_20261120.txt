@@ -1390,6 +1390,8 @@
 0x003C0470	To access remote computers with this setting enabled, need to create a network drive.	启用此设置后访问远程计算机时，需要创建网络驱动器。
 0x003C0520	Browse files and folders using only the file system API	仅使用文件系统 API 浏览文件和文件夹。
 0x003C0590	FileViewer	文件查看器
+0x003C05B0	(Experimental implementation) When the [Pen Tablet Control API] is set to [Use Windows API], prevent the translucent frame during window movement or resizing via pen dragging. The application handles moving and resizing itself rather than delegating these tasks to the system, certain features -such as maximizing a window by moving the cursor to the top edge of the screen- will not be available. Keyboard-based operation is also not supported at this time.	（实验性功能）当「数位板控制API」设置为「使用Windows API」时，用笔拖动进行窗口移动或大小调整，将不再显示半透明预览边框。\n本功能由程序自行处理窗口的移动与缩放，而非交由系统完成，因此部分系统交互特性将无法使用：例如将光标拖动到屏幕顶部自动最大化窗口的操作不会生效。当前版本暂不支持通过键盘操作触发窗口移动或缩放
+0x003C0950	Prevent appearing the translucent frame when move or resize a window with a pen in Windows 11.	在 Windows 11 中用笔移动/调整窗口大小时，不显示半透明边框
 0x003C0A10	Do not hide separated panels when turned off [Show All User Interface Panels]	关闭[显示所有操作面板]时，使已分离的面板保持显示。
 0x003C0AB0	Display a path like 'C:\folder\file.sai2' instead of like 'Local Disk(C:) / folder / file.sai2'.	路径名不使用“本地磁盘(C:) / 文件夹 / 文件.sai2”等形式，而显示为“C:\文件夹\文件.sai2”。
 0x003C0B80	Display file system path instead of shell namespace path	显示文件系统路径，而非 Shell 命名空间路径。

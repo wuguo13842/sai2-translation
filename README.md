@@ -36,19 +36,21 @@
 
 底层方案采用纯静态替换逻辑，解决“同词多义”问题。生成程序无额外运行库依赖。
 
-> 📌 **版本对应说明**：SAI2 每次官方更新，内部字符串地址都会变动。最新词库对应 `20261206` 版本；根目录的自动化批处理会**自动选取 `mappings/` 内日期最新的词库**，通常无需手动指定。
+> 📌 **版本对应说明**：SAI2 每次官方更新，内部字符串地址都会变动。`mappings/` 内的词库以 `en_cn_map_fixed_<8位日期>.txt` 命名，**日期越大越新**。
 
 ---
 
 ## 🚀 快速上手：两段式汉化流程
 
-整个汉化分两段执行：**第一段提取英文并校正地址**，中间**人工定稿词库**，**第二段打包并注入图标**。
+整个汉化分两段执行：**第一段提取英文并校正地址** → **人工定稿词库** → **第二段打包并注入图标**。
+
+两段各自独立运行，靠 `work\en_cn_corrected.txt` 衔接：第一段产出它，中间由你手工修改，第二段读取它。
 
 ### 前置条件
 
 - Windows 系统。
 - 已安装 Python 3，且命令行能直接执行 `python`（安装时勾选“Add Python to PATH”）。
-- 准备好**与词库版本对应的原版 SAI2 程序**。
+- 准备好**与词库版本对应的原版 SAI2 程序**，放到 `input_exe\sai2.exe`。
 
 ### 目录约定
 
@@ -60,21 +62,22 @@
 | `scripts\` | 静态替换与图标注入脚本，及 `scripts\图标\` 下的三个 ico |
 | `Output_exe\` | 最终成品出口 |
 
-> 全新克隆下来的仓库**不含** `input_exe\`、`work\`、`Output_exe\`：git 不记录空目录。运行 `1_extract.bat` 时会自动创建这三个目录。
+> 全新克隆下来的仓库**不含** `input_exe\`、`work\`、`Output_exe\`：git 不记录空目录。两个批处理会自动把它们建好——`1_extract.bat` 创建 `input_exe\`、`work\`、`Output_exe\`，`2_build.bat` 创建 `work\`、`Output_exe`。
 
 ### 第 1 段：提取英文并校正地址
 
 1. 把原版程序放到 `input_exe\sai2.exe`。
-2. 在仓库根目录双击 `1_extract.bat`（也可在命令行执行）。脚本会自动切到 `tools\` 依次执行：
+2. 在仓库根目录双击 `1_extract.bat`（也可在命令行执行）。脚本会自动切到 `tools\`，先确保三个工作目录存在、检查输入程序是否就位，再依次执行：
 
    - `01.extract_en_from.py`：全文件扫描英文串 → `work\full_all.txt`
    - `07.extract_keys_and_text.py --cols56`：导出“文本偏移 + 英文” → `work\keys_and_texts_map-cols56.txt`
-   - 合并两份锚点 → `work\full_en.txt`
-   - `04.地址矫正.py`：反查并改写地址 → `work\en_cn_corrected.txt`
+   - 合并两份锚点 → `work\full_en.txt`（若 `full_all.txt` 缺失，则只用 cols56 那份）
+   - `04.地址矫正.py`：用英文原文反查并改写地址 → `work\en_cn_corrected.txt`
 
-3. 运行结束后，产物 `work\en_cn_corrected.txt` 即**待人工定稿的新翻译文件**。
+   用哪份词库：默认**自动取 `mappings\` 内日期最新的一份**，运行时打印 `Using map: ...` 供核对。
+3. 运行结束后，`work\en_cn_corrected.txt` 即**待人工定稿的新翻译文件**。
 
-想临时指定某个词库（而不是自动取最新）：
+想临时指定某个词库（而不是自动取最新），把文件名作为第一个参数传入即可：
 
 ```
 1_extract.bat en_cn_map_fixed_20261206.txt
@@ -88,13 +91,20 @@
 
 ### 第 2 段：打包并注入图标
 
-在仓库根目录双击 `2_build.bat`。脚本会自动切到 `scripts\` 执行：
+在仓库根目录双击 `2_build.bat`。脚本会自动切到 `scripts\`，先确定用哪份词库，再执行：
 
-- `01.apply_cn.py --map ..\work\en_cn_corrected.txt`：读取 `input_exe\sai2.exe` 与定稿词库，生成补丁后的 `Temp.exe`；
+- **确定词库（优先级）**：先看 `work\en_cn_corrected.txt`——存在就用它；不存在则自动回退到 `mappings\` 内日期最新的词库。无论走哪条，都会打印 `Using map: ...`。
+- `01.apply_cn.py --map <上面确定的词库>`：读取 `input_exe\sai2.exe` 与词库，生成补丁后的 `Temp.exe`；
 - 随即自动调用 `02.inject_rc图标_ctypes.py`，注入 **MAINICON / SAI / SAI2-FILE** 三组图标（取自 `scripts\图标\`），生成 `sai2.exe` 并删除 `Temp.exe`；
 - 最后把 `sai2.exe` 搬入 `Output_exe\`。
 
 完成后成品在 **`Output_exe\sai2.exe`**，运行日志在 `work\apply_log.txt`。
+
+> 第 2 段同样需要 `input_exe\sai2.exe` 作为被替换的原版程序；若缺少，补上后重跑即可。
+
+### 只想快速出成品（跳过人工定稿）
+
+如果手头已有现成词库、不想跑第一段地址矫正，可直接双击 `2_build.bat`：它发现 `work\en_cn_corrected.txt` 不存在，会自动改用 `mappings\` 里最新的词库打包。流程更短，但译文未经本机地址矫正，界面可能残留个别未替换的词条。
 
 ---
 
@@ -102,8 +112,8 @@
 
 ```
 sai2-translation/
-├─ 1_extract.bat        # 第 1 段：提取 + 地址校正
-├─ 2_build.bat          # 第 2 段：打包 + 图标注入
+├─ 1_extract.bat        # 第 1 段：提取 + 地址校正（自动创建 input_exe\、work\、Output_exe\）
+├─ 2_build.bat          # 第 2 段：选词库 + 打包 + 图标注入（自动创建 work\、Output_exe\）
 ├─ input_exe\           # 输入（只读）
 │   └─ sai2.exe
 ├─ work\                # 中间产物与日志
@@ -124,8 +134,8 @@ sai2-translation/
 | `tools/04.地址矫正.py` | 用英文原文反查并改写映射表地址，产出新翻译文件 |
 | `scripts/01.apply_cn.py` | 核心静态替换：读原版 exe 与词库，生成补丁后的 exe |
 | `scripts/02.inject_rc图标_ctypes.py` | 写入三组图标资源 |
-| `1_extract.bat` | 一键跑完第 1 段（01 → 07 → 合并 → 04） |
-| `2_build.bat` | 一键跑完第 2 段（apply → 02 → 归位成品） |
+| `1_extract.bat` | 一键跑完第 1 段（01 → 07 → 合并锚点 → 04） |
+| `2_build.bat` | 一键跑完第 2 段（选词库 → apply → 02 → 成品归位） |
 
 > 旧版说明中提到的 `build.py` 一键脚本，已由 `1_extract.bat` + `2_build.bat` 两段式流程取代。不会 Python 的普通用户不用管这一段，直接提 Issue 即可。
 
@@ -136,6 +146,12 @@ sai2-translation/
 **运行时提示 `Put the original exe as input_exe\sai2.exe`**
 把原版程序放进 `input_exe\` 并命名为 `sai2.exe` 后重跑。
 
+**运行时提示 `Using map: ..\work\en_cn_corrected.txt`**
+说明第 2 段用的是你第一段定稿的文件，这是期望行为。
+
+**运行时提示 `Using map: ..\mappings\en_cn_map_fixed_...txt`**
+说明 `work\en_cn_corrected.txt` 不存在，第 2 段已自动回退到 `mappings\` 内最新词库。若你已定稿却没被使用，检查该文件是否被误删或改名。
+
 **界面仍有部分英文没汉化**
 打开 `work\apply_log.txt`，查看开头的“跳过”清单。普通区只在中文 UTF-16 长度不超过英文时才原地替换；超长的行需改到 FORCE WRITE / 自动分配区（地址写 `0x????????`），这些界面才会汉化。
 
@@ -143,7 +159,7 @@ sai2-translation/
 把新词库按 `en_cn_map_fixed_<8位日期>.txt` 命名放入 `mappings\`，第 1 段会自动选中日期最新的一份；要沿用旧版则用参数点名。
 
 **只想重新打包、不想重新提取**
-直接双击 `2_build.bat` 即可，它只依赖 `work\en_cn_corrected.txt`。
+直接双击 `2_build.bat`：有定稿就用定稿，没有就用 `mappings\` 内最新词库。
 
 **想只提取不打包**
 只运行 `1_extract.bat`，改完词库再运行 `2_build.bat`。

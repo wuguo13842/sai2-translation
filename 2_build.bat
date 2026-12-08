@@ -2,6 +2,7 @@
 REM Stage 2: patch exe with the finalized map, auto inject icons, output to Output_exe
 setlocal
 cd /d "%~dp0scripts"
+if not exist "..\work" mkdir "..\work"
 if not exist "..\Output_exe" mkdir "..\Output_exe"
 
 echo [1/2] Patching exe and injecting icons ...

@@ -1,10 +1,20 @@
 @echo off
 REM Stage 1: scan English -> build merged anchor -> correct addresses
-REM Put the original exe at input_exe\sai2.exe before running.
+REM Put the original SAI2 exe at input_exe\sai2.exe before running.
 REM Optional arg 1: map file name (default = newest en_cn_map_fixed_????????.txt in ..\mappings)
 setlocal
 cd /d "%~dp0tools"
+
+REM A fresh clone contains none of the working folders, so create all of them here.
+if not exist "..\input_exe" mkdir "..\input_exe"
 if not exist "..\work" mkdir "..\work"
+if not exist "..\Output_exe" mkdir "..\Output_exe"
+
+if not exist "..\input_exe\sai2.exe" (
+  echo ERROR. Put the original exe as input_exe\sai2.exe, then run again.
+  pause
+  exit /b 1
+)
 
 echo [1/4] Scanning English strings ...
 python 01.extract_en_from.py

@@ -7,8 +7,8 @@ import os
 # ==========================================
 # ★ 严格对应你的 .rc 文件和目录结构 ★
 # ==========================================
-INPUT_EXE = "Temp.exe"
-OUTPUT_EXE = "sai2.exe"
+INPUT_EXE = "../work/Temp.exe"
+OUTPUT_EXE = "../Output_exe/sai2.exe"
 
 ICONS = {
     "MAINICON": r"图标\MAINICON.ico",

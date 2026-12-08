@@ -11,8 +11,8 @@ import re
 import argparse
 from collections import defaultdict
 
-bin_file = r"sai2.exe"
-out_file = r"keys_and_texts_map.txt"
+bin_file = r"../input_exe/sai2.exe"
+out_file = r"../work/keys_and_texts_map.txt"
 
 # ==============================================================================
 # 1. PEInfo 解析类

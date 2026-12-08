@@ -1,8 +1,8 @@
 # apply_cn.py
-new_file = r"../new.exe"
-map_file = r"../mappings/en_cn_map_fixed_20261019.txt"
-out_file = r"Temp.exe"
-log_file = r"apply_log.txt"
+new_file = r"../input_exe/sai2.exe"
+map_file = r"../mappings/en_cn_map_fixed_20261206.txt"
+out_file = r"../work/Temp.exe"
+log_file = r"../work/apply_log.txt"
 
 # ★ 自动分配范围的锚点字符串（脚本会在 new_data 里搜索这两个独立字符串，自动算出范围）
 # 版本变化后，只要这两个字符串还在，范围会自动重新计算；改这两行即可调整搜索边界

@@ -1,6 +1,6 @@
 # extract_en_from_bin.py
-bin_file = r"sai2.exe"
-out_file = r"full_all.txt"
+bin_file = r"../input_exe/sai2.exe"
+out_file = r"../work/full_all.txt"
 
 BASE_OFFSET = 0x00000000
 ZERO_LEN = 2                    # 前后各一个 word 的 00 00

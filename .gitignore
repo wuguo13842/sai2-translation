@@ -12,7 +12,7 @@ __pycache__/
 *.pyc
 
 # 提取工具临时输出
-tools/*.txt
-tools/*.bin
+work/*.txt
+work/*.bin
 
 .vs/

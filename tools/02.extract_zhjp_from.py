@@ -62,7 +62,8 @@ def has_cjk_word(s, min_word_len):
     return False
 
 def escape_tsv(s):
-    return s.replace('\n', '\\n').replace('\r', '')
+    # tab 必须转义，否则会和 TSV 的列分隔符撞车
+    return s.replace('\t', '\\t').replace('\n', '\\n').replace('\r', '')
 
 def is_meaningful(s):
     if len(s) < MIN_LEN:

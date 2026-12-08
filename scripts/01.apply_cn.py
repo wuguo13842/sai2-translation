@@ -244,6 +244,14 @@ def is_english(s):
     return True
 
 
+# ★ 改动2：新增 unescape_field()，与 07.extract_keys_and_text.py 的 escape_tsv() 对称
+# 还原 07 输出的转义：字面 \t / \n → 真 tab / 换行。
+# 英文字段内若含 tab，07 会转义成字面 \t；含换行转义成 \n。01 读取时用本函数还原。
+def unescape_field(s):
+    """还原 07 输出的转义：字面 \\t / \\n → 真 tab / 换行。"""
+    return s.replace('\\t', '\t').replace('\\n', '\n')
+
+
 # ===== 搜索独立 UTF-16LE 字符串的文件偏移，作为自动分配范围的锚点 =====
 def find_anchor_offset(data, text, label=""):
     """在 data 里搜索独立 UTF-16LE 字符串，返回文件偏移；找不到返回 None。
@@ -422,7 +430,8 @@ for line in raw_text.split('\n'):
             continue
         try:
             addr_str = p[0].strip()
-            cn = p[1].replace('\\n', '\n')
+            # ★ 改动4：cn 改用 unescape_field()，同时还原 \t 和 \n（原只 replace \\n）
+            cn = unescape_field(p[1])
 
             # 【自动分配】地址写 0x????????，由脚本在锚点范围内找空位
             if '?' in addr_str:
@@ -517,19 +526,18 @@ for line in raw_text.split('\n'):
         continue
 
     # ===== 普通区 =====
-    p = [x for x in line.split('\t') if x.strip()]
-    n = len(p)
-    if n < 3:
+    # ★ 改动3：英文/中文内部的 tab 已在 07 里转义成字面 \t，这里 split 出的列就是干净的 3 列
+    p = line.split('\t')
+    if len(p) < 3:
+        print(f"⚠️ 普通行列数不足 3，跳过: {line[:80]!r}")
         continue
-    if (n - 1) % 2 != 0:
-        print(f"⚠️ 列数异常，跳过: {line[:80]!r}")
+    if len(p) > 3:
+        print(f"⚠️ 普通行列数 > 3（英文/中文含未转义 tab？），跳过: {line[:80]!r}")
         continue
-
-    half = (n - 1) // 2
     try:
         off = int(p[0].strip(), 16)
-        en = '\t'.join(p[1:1+half]).replace('\\n', '\n')
-        cn = '\t'.join(p[1+half:]).replace('\\n', '\n')
+        en  = unescape_field(p[1])
+        cn  = unescape_field(p[2])
         pairs.append((off, en, cn))
     except Exception as e:
         print(f"⚠️ 普通行解析失败: {line[:80]!r} ({e})")

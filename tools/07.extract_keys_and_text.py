@@ -74,6 +74,7 @@ def is_printable(c):
     o = ord(c)
     if c in '\n\r\t': return True
     if 0x20 <= o <= 0x7E: return True
+    if 0xA0 <= o <= 0xFF: return True
     if 0x4E00 <= o <= 0x9FFF: return True
     if 0x3000 <= o <= 0x30FF: return True
     if 0x2000 <= o <= 0x206F: return True

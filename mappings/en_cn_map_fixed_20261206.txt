@@ -1312,7 +1312,7 @@
 0x0037DED0	A fatal error occurred on layer move. Please restart the program.	图层移动时发生无法恢复的错误。请重新启动程序。
 0x0037DF60	The manual saved point associated to this SAI2 file not found.	不存在与此 SAI2 格式对应的手动保存点。
 0x0037DFE0	Cannot recover this recovery data in this older version of SAI Ver.2.	此恢复数据无法在当前使用的旧版 SAI 中恢复。
-0x0037CF70	The layer is not placed in ±100000px from center of canvas.	图层位置超出画布中心 ±100000px 的范围。
+0x0037E070	The layer is not placed in ±100000px from center of canvas.	图层位置超出画布中心 ±100000px 的范围。
 0x0037E0F0	The limit of canvas height is 100000px.	画布高度上限为 100000px。
 0x0037E140	The limit of canvas width is 100000px.	画布宽度上限为 100000px。
 0x0037E190	The file size exceeds the limit of 2GB.	文件大小超过上限 2GB。

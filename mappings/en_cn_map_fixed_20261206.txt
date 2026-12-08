@@ -506,21 +506,21 @@
 0x00375390	3 Chars	3 个字符
 0x003753A0	2 Chars	2 个字符
 0x003753B0	1 Chars	1 个字符
-0x003753C0	Right/Bottom 	(1:0:0)	右/下对齐 	(1:0:0)
-0x003753F0	Left/Top 	(0:0:1)	左/上对齐 	(0:0:1)
-0x00375418	Center 	(1:0:1)	居中 	(1:0:1)
-0x00375438	Distribute 	(0:1:0)	均等分配 	(0:1:0)
-0x00375460	Distribute 	(1:2:1)	均等分配 	(1:2:1)
-0x00375488	Lanczos 3	(High Quality)	Lanczos 3	(高品质)
-0x003754C0	Lanczos 2	(Good Quality)	Lanczos 2	(中品质)
-0x003754F8	Bicubic	(Sharp)	双三次	(锐利)
-0x00375518	Bilinear	(Smooth)	双线性	(平滑)
-0x00375540	Nearest Neighbor	(Rough)	最邻近	(粗糙)
-0x00375578	Bilinear	(Draft)	双线性	(简易)
-0x003755A0	Nearest Neighbor	(Draft)	最邻近	(简易)
+0x003753C0	Right/Bottom \t(1:0:0)	右/下对齐 \t(1:0:0)
+0x003753F0	Left/Top \t(0:0:1)	左/上对齐 \t(0:0:1)
+0x00375418	Center \t(1:0:1)	居中 \t(1:0:1)
+0x00375438	Distribute \t(0:1:0)	均等分配 \t(0:1:0)
+0x00375460	Distribute \t(1:2:1)	均等分配 \t(1:2:1)
+0x00375488	Lanczos 3\t(High Quality)	Lanczos 3\t(高品质)
+0x003754C0	Lanczos 2\t(Good Quality)	Lanczos 2\t(中品质)
+0x003754F8	Bicubic\t(Sharp)	双三次\t(锐利)
+0x00375518	Bilinear\t(Smooth)	双线性\t(平滑)
+0x00375540	Nearest Neighbor\t(Rough)	最邻近\t(粗糙)
+0x00375578	Bilinear\t(Draft)	双线性\t(简易)
+0x003755A0	Nearest Neighbor\t(Draft)	最邻近\t(简易)
 0x003755D8	Bicubic	双三次
 0x003755E8	Bilinear	双线性
-0x003755A0	Nearest Neighbor	最邻近
+0x00375600	Nearest Neighbor	最邻近
 0x00375628	Manual Input	手动输入
 0x00375688	Ver.1 Mode	Ver.1 方式
 0x003756A0	Normal Mode	通常方式

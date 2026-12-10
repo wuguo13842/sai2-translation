@@ -16,3 +16,8 @@ work/*.txt
 work/*.bin
 
 .vs/
+
+# PyInstaller 打包中间产物与输出（可随时删除重建）
+build/
+dist/
+*.spec

@@ -1,0 +1,78 @@
+name: Build Windows EXE
+
+# 触发方式（两者任一）：
+#   1) 仓库 Actions 页面手动点击 "Run workflow"
+#   2) 推送 v* 标签，例如： git tag v1.0 && git push origin v1.0
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+
+      - name: Build sai2_patch.exe
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'scripts')) { throw 'scripts folder not found' }
+          $iconDir = (Get-ChildItem -Path scripts -Directory |
+                      Where-Object { Test-Path (Join-Path $_.FullName 'MAINICON.ico') } |
+                      Select-Object -First 1).FullName
+          if (-not $iconDir) { throw 'icon folder (MAINICON.ico) not found under scripts' }
+          if (-not (Test-Path 'mappings')) { throw 'mappings folder not found' }
+          $mapDir = (Resolve-Path 'mappings').Path
+          Write-Host "icon dir: $iconDir"
+          Write-Host "map  dir: $mapDir"
+
+          $pyArgs = @(
+            '-m','PyInstaller','--onefile','--noconfirm','--clean',
+            '--name','sai2_patch',
+            '--distpath','dist','--workpath','build','--specpath','build',
+            '--add-data', "$iconDir;icons",
+            '--add-data', "$mapDir;mappings",
+            'sai2_patch.py'
+          )
+          python @pyArgs
+          if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed: $LASTEXITCODE" }
+          if (-not (Test-Path 'dist\sai2_patch.exe')) { throw 'dist\sai2_patch.exe missing' }
+
+      # 组装下载包：压缩包根目录只放 sai2_patch.exe 与 mappings\
+      - name: Stage download package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'package' | Out-Null
+          Copy-Item -Force 'dist\sai2_patch.exe' 'package\sai2_patch.exe'
+          Copy-Item -Recurse -Force 'mappings' 'package\mappings'
+          Compress-Archive -Force -Path 'package\*' -DestinationPath 'sai2_patch-windows.zip'
+          Get-ChildItem -Recurse 'package' | Select-Object FullName
+
+      # 上传后下载得到的即 sai2_patch-windows.zip（只含 exe 与 mappings）
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sai2_patch-windows
+          path: package/
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sai2_patch-windows.zip

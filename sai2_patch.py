@@ -24,7 +24,7 @@ SAI2 汉化补丁 · 单文件版
     sai2_patch.exe --dry-run               只解析，不写文件，也不注入图标
     sai2_patch.exe --no-icon               不注入图标
 
-词库查找顺序：程序上层的 mappings 目录优先；找不到时用打包内嵌的 mappings（便于单独分发 exe）。
+词库查找顺序：只用程序上层的 mappings 目录（词库不内嵌，随 zip 一起分发）。
 图标查找顺序：--icons 指定 > exe 同目录 图标 > 仓库 scripts/图标 > 打包内嵌。
 
 注意：图标注入使用 Win32 API，仅能在 Windows 上运行。
@@ -341,14 +341,10 @@ if args.map:
             mp = cand
     map_path = mp
 else:
-    # 磁盘 mappings 优先；把 exe 单独分发给别人时，回退到打包内嵌的 mappings
-    map_path = None
-    for _d in (REPO_ROOT / 'mappings', _resource_path('mappings')):
-        map_path = _latest_map(_d)
-        if map_path:
-            break
+    # 只从磁盘 mappings 取（词库不内嵌，随 zip 一起分发）
+    map_path = _latest_map(REPO_ROOT / 'mappings')
     if map_path is None:
-        _fail("[X] mappings 目录下找不到 en_cn_map_fixed_????????.txt，请用 --map 指定词库。")
+        _fail("[X] mappings 目录下找不到 en_cn_map_fixed_????????.txt，请把词库放进 mappings 目录，或用 --map 指定。")
 
 out_path = Path(args.out) if args.out else (OUTPUT_DIR / 'sai2.exe')
 log_path = Path(args.log) if args.log else (WORK_DIR / 'apply_log.txt')

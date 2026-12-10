@@ -36,34 +36,36 @@ jobs:
                       Where-Object { Test-Path (Join-Path $_.FullName 'MAINICON.ico') } |
                       Select-Object -First 1).FullName
           if (-not $iconDir) { throw 'icon folder (MAINICON.ico) not found under scripts' }
-          if (-not (Test-Path 'mappings')) { throw 'mappings folder not found' }
-          $mapDir = (Resolve-Path 'mappings').Path
           Write-Host "icon dir: $iconDir"
-          Write-Host "map  dir: $mapDir"
 
+          # 只内嵌图标；词库不内嵌，随 zip 一起分发（exe 从同目录 mappings\ 读取）
           $pyArgs = @(
             '-m','PyInstaller','--onefile','--noconfirm','--clean',
             '--name','sai2_patch',
             '--distpath','dist','--workpath','build','--specpath','build',
             '--add-data', "$iconDir;icons",
-            '--add-data', "$mapDir;mappings",
             'sai2_patch.py'
           )
           python @pyArgs
           if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed: $LASTEXITCODE" }
           if (-not (Test-Path 'dist\sai2_patch.exe')) { throw 'dist\sai2_patch.exe missing' }
 
-      # 组装下载包：压缩包根目录只放 sai2_patch.exe 与 mappings\
+      # 组装下载包：只放 sai2_patch.exe + mappings\
+      #
+      # 工作目录（input_exe\、Output_exe\、work\）由 exe 启动时自行创建，
+      # 因此压缩包里无需再放空目录占位。
       - name: Stage download package
         shell: pwsh
         run: |
+          if (Test-Path 'package') { Remove-Item -Recurse -Force 'package' }
           New-Item -ItemType Directory -Force -Path 'package' | Out-Null
           Copy-Item -Force 'dist\sai2_patch.exe' 'package\sai2_patch.exe'
           Copy-Item -Recurse -Force 'mappings' 'package\mappings'
+
           Compress-Archive -Force -Path 'package\*' -DestinationPath 'sai2_patch-windows.zip'
           Get-ChildItem -Recurse 'package' | Select-Object FullName
 
-      # 上传后下载得到的即 sai2_patch-windows.zip（只含 exe 与 mappings）
+      # 上传后下载得到的即 sai2_patch-windows.zip（仅含 exe + mappings）
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

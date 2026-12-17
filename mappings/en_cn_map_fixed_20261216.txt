@@ -936,6 +936,7 @@
 0x003794E0	SAI is saving canvases into files.	SAI 正在保存画布。
 0x00379528	(Not Implemented)	(未实现)
 0x00379550	[Not specified]	[无设置]
+0x00379570	New Ruler Layer	新建标尺图层
 0x00379590	Initialize Settins	初始化设置
 0x003795B8	Change Color Name	更改颜色名称
 0x003795E0	Delete Color	删除颜色

@@ -240,6 +240,7 @@
 0x00372DC0	Create Link	创建链接
 0x00372178	Existing Tools	现有工具
 0x00372DF0	Basic Tools	基本工具
+0x00372DD8	Tool Link	工具链接
 0x00372E08	Curve Interpolation	曲线插值
 0x00372E30	Stabilizer level :	手抖补正强度 :
 0x00372E58	Stabilizer Mode :	手抖补正方式 :

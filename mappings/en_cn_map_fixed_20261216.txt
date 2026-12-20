@@ -1,3 +1,5 @@
+0X0036BDA8	yes	是
+0X0036BDFC	no	否
 0x0036CBA8	Open [Asset Manager] dialog.	打开[素材管理器]对话框.
 0x0036CBE8	Delete the current asset.	删除素材.
 0x0036CC20	Register canvas image as a asset.	将画布图像登记为新素材.
@@ -57,6 +59,9 @@
 0x0036E670	Delete the selected region from current selection regions.	从选区中删除设置区域.
 0x0036E6F0	Append the selected region to current selection regions.	将设置区域添加到选区.
 0x0036E770	Deselect and append a new selection region.	取消选区后将设置区域作为新选区.
+0X0036E7D0	Always add a pointed control point. This setting is shared accross tools.	始终添加尖角控制点.此设置在各工具间共享.
+0X0036E870	Always add a curved control point. This setting is shared accross tools.	始终添加曲线控制点.此设置在各工具间共享.
+0X0036E910	Add a pointed control point only when both the previous and next CPs are pointed CPs. This setting is shared accross tools.	仅当前一个和后一个 CP 均为尖角 CP 时添加尖角控制点.此设置在各工具间共享.
 0x0036EA10	Specify applying the pen pressure to the dilution when the dilution is not 0.	笔压越轻画笔的水分量越多(水分量为0不生效).
 0x0036EAB0	Specify applying the pen pressure to the blending.	笔压越轻混色是否越强.
 0x0036EB20	Specify applying the pen pressure to the brush density.	笔压越轻画笔浓度是否越薄.
@@ -238,7 +243,6 @@
 0x00372D28	Number of X Division :	横向分割数 :
 0x00372D60	Number of Divisions for Lattice/Mesh Transform	格子变形/网格变形的分割数
 0x00372DC0	Create Link	创建链接
-0x00372178	Existing Tools	现有工具
 0x00372DF0	Basic Tools	基本工具
 0x00372DD8	Tool Link	工具链接
 0x00372E08	Curve Interpolation	曲线插值
@@ -356,6 +360,8 @@
 0x003743A0	Aborted Works are detected. Do you open Recovery Work dialog?	检测到强制退出的工程.是否打开恢复文件对话框?
 0x00374420	Aborted Works	强制退出的工程
 //0x0037443C	?	确定清除列表吗?
+0X00374440	The deletion targets include protected layers.\nDo you want to force delete them?	删除目标包含受保护的图层.\n是否要强制删除它们？
+0X003744E8	Delete Protected Layers	删除受保护图层
 0x00374520	Changing the color mode to Grayscale will remove all colors.\nDo you want to proceed?	将色彩模式改为灰度会删除所有颜色.\n是否继续?
 0x003745D0	Change to Grayscale	灰度模式变更的确认
 0x00374600	 has already opened. Do you discard the current painting and reopen the file?	 已被打开.是否放弃当前编辑内容并重新打开文件?
@@ -557,6 +563,7 @@
 0x003765D8	Change\nShape	更改形状
 0x003765F8	Grada-\ntion	渐变
 0x00376610	Lasso\nFill	填充套索
+0X00376628	Outline\nPen	轮廓\n钢笔
 0x00376640	BinPen	二值笔
 0x00376650	Effect\nPen	效果笔
 0x00376668	PixArt\nPen	像素画/笔
@@ -585,6 +592,7 @@
 0x00376850	Gradation	渐变
 0x00376868	Bucket	油漆桶
 0x00376878	Lasso Fill	套索填充
+0X003768A0	Outline Pen	轮廓钢笔
 0x003768B8	Binary Selection Eraser	二值选区擦
 0x003768E8	Binary Selection Pen	二值选区笔
 0x00376918	Binary Eraser	二值橡皮擦
@@ -818,6 +826,10 @@
 0x00378530	- Select CPs	- 选择控制点
 0x00378550	Modifier Key for Rect. Selection:	矩形选择的修饰键 :
 0x00378598	Quick Reference for misc.	其他操作的简单说明
+0X003785D0	Pointed CP	尖角 CP
+0X003785E8	Curved CP	曲线 CP
+0X00378600	Adaptive	自适应
+0X00378618	CP Type to Add	要添加的 CP 类型
 0x00378640	These operations are also available in other linework/shape layer tools.	这些操作也可在其他钢笔/形状图层工具中使用.
 0x003786E0	 ※ ●...Control Point, /...Curve	 ※ ●...控制点,/...曲线
 0x00378720	Move Shape (ctrl+alt+/)	移动图形 (ctrl+alt+/)
@@ -1260,14 +1272,17 @@
 0x0037D320	If the selection source is a layer folder, the folder must be visible.	区域提取源为图层组时,必须为可见状态.
 0x0037D3B0	This operation is including some invisible layers.	操作对象包含不可见图层时,无法进行此操作.
 0x0037D420	This operation does not apply to invisible layer.	无法对不可见图层进行此操作.
-0x0037D490	This folder is including some layers protected from modifying.	当前文件夹内的图层被保护为无法编辑.
-0x0037D510	This folder is including some layers protected from layer move.	当前文件夹内的图层被保护为无法移动.
-0x0037D610	This folder is including some layers protected from painting.	当前文件夹内的图层被保护为无法绘制.
-0x0037D690	This operation is including some layers protected from modifying.	操作对象包含被保护为无法编辑的图层.
-0x0037D720	This operation is including some layers protected from layer move.	操作对象包含被保护为无法移动的图层.
-0x0037D840	This operation is including some layers protected from painting.	操作对象包含被保护为无法绘制的图层.
+0x0037D490	This folder is including some layers protected from modifying.	此文件夹内的图层被保护为无法编辑.
+0x0037D510	This folder is including some layers protected from layer move.	此文件夹内的图层被保护为无法移动.
+0X0037D590	This folder is including some layers protected from processing.	此文件夹包含受保护无法处理的图层.
+0x0037D610	This folder is including some layers protected from painting.	此文件夹内的图层被保护为无法绘制.
+0x0037D690	This operation is including some layers protected from modifying.	操作包含受保护为无法编辑的图层.
+0x0037D720	This operation is including some layers protected from layer move.	操作包含受保护为无法移动的图层.
+0X0037D7B0	This operation is including some layers protected from processing.	操作包含受保护而无法处理的图层.
+0x0037D840	This operation is including some layers protected from painting.	操作包含受保护为无法绘制的图层.
 0x0037D8D0	This layer is protected from modifying.	此图层被保护为无法编辑.
 0x0037D920	This layer is protected from layer move.	此图层被保护为无法移动.
+0X0037D980	This layer is protected from processing.	此图层受保护，无法处理.
 0x0037D9E0	This layer is protected from painting.	此图层被保护为无法绘制.
 0x0037DA30	A selection source layer is not specified.	未设置区域提取源的图层.
 0x0037DA90	There is no image to cut in the selection.	选区内没有可剪切的图像.
@@ -1364,6 +1379,26 @@
 0x00380540	The following files and folders that constitutes SAI not exist.\nPlease extract all files and folders in the Zip archive of the software distribution.\n	构成 SAI 的以下文件或文件夹不存在.\n请将分发包的 Zip 文件全部解压.\n
 0x00380670	Initial creation of the following data folder failed.	以下数据文件夹的创建失败.
 0x003806E0	FPU control mode was changed by some extension program.	浮点运算单元的控制模式被扩展 DLL 等更改,无法正常运行,因此 SAI 将退出.
+0X003989F8	No Thumnail	无缩略图
+0X003AF7F0	Asitem Key conflicted.	资源项键冲突.
+0X003AF880	Orders	顺序
+0X003AFA40	Number of asset groups is reached to the limit.	资源组数量已达到上限.
+0X003AFAA0	Number of asset items is reached to the limit.	资源项数量已达到上限.
+0X003AFC00	Canvas presets data is broken.	画布预设数据已损坏.
+0X003AFD58	The read pointer overrun.	读取指针越界.
+0X003AFD90	Unsupported version.	不支持的版本.
+0X003AFDD0	Signature error.	签名错误.
+0X003BD810	Ctlpt seek overrun.	控制点查找越界.
+0X003BD838	Shape order conflicts.	形状顺序冲突.
+0X003BD928	Layer ID conflicted.	图层 ID 冲突.
+0X003BD9E0	Canvas ID is exhausted.	画布 ID 已耗尽.
+0X003BDA60	Cannot create sRGB profile.	无法创建 sRGB 配置文件.
+0X003BDAF0	Cannot open distination profile.	无法打开目标配置文件.
+0X003BDB40	Cannot create distination profile.	无法创建目标配置文件.
+0X003BDB88	Cannot open source profile.	无法打开源配置文件.
+0X003BDBC0	Cannot load monitor profile. (err=%d path=%s)	无法加载显示器配置文件.(err=%d path=%s)
+0X003BE900	Installation Path of SAI to Import Settings : 	要导入设置的 SAI 安装路径 : 
+0X003BFDC0	Error: Create mutex for exclusive execution of Ver.1.	错误: 无法创建用于 Ver.1 独占执行的互斥量.
 0x003C1630	[The Store Location of History Data and Image File Thumbnails] in [Environment] page is not a path in a local drive.	[环境]页面中的[历史记录,恢复用数据,图像缩略图文件的保存位置]不是本地驱动器上的路径.
 0x003C1720	Disable the function that restrict the stroke direction to horizontal or vertical with holding Shift key.	禁用按住 Shift 键将笔画限制为水平或垂直方向的功能.
 0x003C1800	Disable the function that connect the previous stroke end and the current stroke head with holding Shift key.	禁用按住 Shift 键将上一次笔画终点与本次笔画起点用直线连接的功能.
@@ -1408,7 +1443,7 @@
 0x003C3720	High	高
 0x003C3730	Above Normal	正常以上
 0x003C3750	Normal (Default)	正常(默认)
-0x003C3778	Process Priority :	进程执行优先级 :
+0x003C3778	Process Priority :	进程优先级 :
 0x003C37A0	 Cores	 核心
 0x003C37B0	Number of CPU Cores Used :	使用的 CPU 核心数 :
 
@@ -1496,7 +1531,6 @@
 0x003BE590	If this was specified, set automatically some settings related to differences in behavior and operation from Ver.1 in [Preference] page in [Options] dialog. Please Keep in mind that the changes intended to improve will also be invalidated.	启用后,会自动将[设置]→[动作详细]中与 Ver.1 行为和操作差异相关的项目设为兼容 Ver.1.注意:Ver.2 为改进所做的更改也会一并失效.
 0x003BE770	Revert the behaviors and operations changed in update of Ver.2 from Ver.1 as much as possible.	尽可能将 Ver.2 更新中改动的行为和操作还原为 Ver.1 的方式.
 0x003BE830	If import from SAI Ver.2, the brush forms and textures will not be imported if this field is blank.	如果从 SAI Ver.2 导入,此栏为空时不会导入画笔形状和纹理.
-0x003BE900	Installation Path of SAI to Import Settings :	要导入设置的 SAI 安装路径 :
 0x003BE960	Import Settings from SAI Ver.2 Preview.2015-04-24 to 2019-08-12	继承 SAI Ver.2 2015-04-24~2019-08-12 以前的设置.
 0x003BE9E0	Import Settings from SAI Ver.1 (Ver.1.0.2 or later)	从 SAI Ver.1(Ver.1.0.2 或更高版本)导入设置
 0x003BEA48	Do Not Import Settins	不导入设置
@@ -1510,6 +1544,82 @@
 
 # ===== 通用错误 / Lib 对话框 =====
 
+0X003C9CE8	Unknown	未知
+0X003C9E70	ERROR	错误
+0X003CBAD8	Syntax error.\n	语法错误.\n
+0X003CBC90	(Error)	（错误）
+0X003CBD80	The file extension is null.	文件扩展名为空.
+0X003CBDB8	The file name is null.	文件名为空.
+0X003CBDF0	Cannot create a save path. (path=%s)	无法创建保存路径.(path=%s)
+0X003CBE40	The path is different. (curti=%s curfiles=%s)	路径不同.(curti=%s curfiles=%s)
+0X003CBEA0	Not a file system path. (path=%s)	不是文件系统路径.(path=%s)
+0X003CBEE8	curfiles is null.	curfiles 为空.
+0X003CBF10	curti is null.	curti 为空.
+0X003CBF30	  (Error: %s)	  （错误: %s）
+0X003CC050	Tile creation callback not exist.	瓦片创建回调不存在.
+0X003CC240	The slot index overrun.	槽索引越界.
+0X003CC270	The number of swatch slots is too big.	色板槽数量过大.
+0X003CC318	Swatch data file too big.	色板数据文件过大.
+0X003CC4C0	[PNG warning] %S	[PNG 警告] %S
+0X003CC508	</Layer group>	</图层组>
+0X003CC530	The number of group IDs exceeded the number of layers.	组 ID 数量超过图层数量.
+0X003CD2F0	Not in unit edges.	不在单位边内.
+0X003CD318	Target unit not ready.	目标单元未就绪.
+0X003CD348	Invalid junction slot number.	无效的连接槽编号.
+0X003CD388	Invalid junction coordinate.	无效的连接坐标.
+0X003CD3C8	Junction not found.	未找到连接点.
+0X003CD430	The connection point p1 is already processed.	连接点 p1 已处理.
+0X003CD490	The point p2 is not a connection point.	点 p2 不是连接点.
+0X003CD4E0	The connection point p2 is already processed.	连接点 p2 已处理.
+0X003CD540	Illegal connection point.	非法连接点.
+0X003CD580	The connection junction gx not found.	未找到连接连接点 gx.
+0X003CD7A8	Layer property ID conflicted.	图层属性 ID 冲突.
+0X003CD900	Illegal reorder destination.	非法重排目标.
+0X003CEDC0	Layer is already registered.	图层已注册.
+0X003CEE00	Invalid file size.	无效文件大小.
+0X003CEE60	History session ID is exhausted.	历史会话 ID 已耗尽.
+0X003CEEB0	History session is already existing.	历史会话已存在.
+0X003CEF00	Cannot record layer move operation.	无法记录图层移动操作.
+0X003CEF48	Cannot load history data.	无法加载历史数据.
+0X003CEF80	Illegal number of layers.	非法图层数量.
+0X003CEFB8	Layer not found.	未找到图层.
+0X003CEFE0	Layer is not moved.	图层未移动.
+0X003CF0B8	Recovery point not existing.	恢复点不存在.
+0X003CF0F8	Illegal stream pair.	非法流对.
+0X003CF128	Target layer not found.	未找到目标图层.
+0X003CF158	Action not found.	未找到操作.
+0X003CF470	Unknown layer type.	未知图层类型.
+0X003CF498	Layer ID is exhausted.	图层 ID 已耗尽.
+0X003CF4C8	Cannot add layer to array.	无法将图层添加到数组.
+0X003CFB10	Reference count is reached to the limit.	引用计数已达到上限.
+0X003D1AE8	ERR	错误
+0X003D1BD0	Parameters	参数
+0X003D2EE8	Shape ID is exhausted.	形状 ID 已耗尽.
+0X003D2F18	Path ID is exhausted.	路径 ID 已耗尽.
+0X003D2F48	Control point ID is exhausted.	控制点 ID 已耗尽.
+0X003D2F90	Pressure point ID is exhausted.	压力点 ID 已耗尽.
+0X003D3048	Illegal path.	非法路径.
+0X003D3068	Illegal path ID.	非法路径 ID.
+0X003D3090	Object already exists.	对象已存在.
+0X003D30C0	Object ID is zero.	对象 ID 为零.
+0X003D30E8	Invalid path owner.	无效路径所有者.
+0X003D3110	Unknown marker.	未知标记.
+0X003D3130	Unsupported layer type.	不支持的图层类型.
+0X003D8680	Number of custom tool groups is reached to the limit.	自定义工具组数量已达到上限.
+0X003D86F0	Number of custom tool slots is reached to the limit.	自定义工具槽数量已达到上限.
+0X003D87D0	Number of custom tools is reached to the limit.	自定义工具数量已达到上限.
+0X003D8DC0	Illegal custom tool slot index.	非法自定义工具槽索引.
+0X003DA538	Unknown tool ID.	未知工具 ID.
+0X003E1200	Illegal bitmap data. (addr=%P)	非法位图数据.(addr=%P)
+0X003E1240	Illegal vector data. (addr=%P)	非法矢量数据.(addr=%P)
+0X003E1280	Illegal data type in normal part. (addr=%P)	普通部分中的非法数据类型.(addr=%P)
+0X003E1350	Illegal data type in assembly part. (addr=%P)	组装部分中的非法数据类型.(addr=%P)
+0X003E1410	Illegal number of part in frame part. (addr=%P)	帧部分中的部件数量非法.(addr=%P)
+0X003E1470	Illegal data type in adaptive size part. (addr=%P)	自适应大小部分中的非法数据类型.(addr=%P)
+0X003E14D8	Illegal part type. (addr=%P)	非法部件类型.(addr=%P)
+0X003E1578	(null)	（空）
+0X003E1590	The dialog next level exceeded the limit.	对话框下一层级超过限制.
+0X003E1700	default	默认
 0x003E2450	Cannot shutdown or logoff while a dialog box is opening.\nPlease close the dialog and retry shutdown or logoff.	对话框打开期间无法关机或注销.\n请关闭对话框后重新关机或注销.
 0x003E2530	No(N)	否(N)
 0x003E2540	Yes(Y)	是(Y)
@@ -1613,13 +1723,73 @@
 
 # ===== 字体表读取错误 =====
 
+0X003E5F00	Terminal	终端
+0X003E9848	<Error>	<错误>
+0X003E9CE0	Cannot open the font file of "%s".	无法打开"%s"的字体文件.
+0X003EA140	Cannot open any pen tablet device.	无法打开任何数位板设备.
+0X003EA240	Parent element has columns but the callee does not specified column id.	父元素有列，但被调用方未指定列 ID.
+0X003EA2D0	Column id is small than previous element.	列 ID 小于前一个元素.
+0X003EA330	Column id is larger than column count.	列 ID 大于列数.
+0X003EA380	Column id is negative.	列 ID 为负数.
+0X003EA3B0	Parent element does not have columns.	父元素没有列.
+0X003EA400	Parent element is not horizontal list.	父元素不是水平列表.
+0X003EA450	Number of columns must be 1 to 8.	列数必须为 1 到 8.
+0X003EA4A0	Columns owner is not vertical list.	列所有者不是垂直列表.
+0X003EA4F0	Parent element is not vertical list.	父元素不是垂直列表.
+0X003EA540	Columns owner is not found in scope.	在作用域中未找到列所有者.
+0X003EA590	Parent element must not be inline list.	父元素不能是内联列表.
+0X003EA5E0	Parent element is not single line.	父元素不是单行.
+0X003EA628	Resize target is invalid.	调整大小目标无效.
+0X003EA6F8	Illegal sector size.	非法扇区大小.
+0X003EA978	Barrel Switch	笔杆开关
+0X003EA998	Tip Switch	笔尖开关
+0X003F3110	File pointer exceeded 32bit range.	文件指针超出 32 位范围.
 0x003F3160	The data read range is outside the table range.	数据读取范围超出表范围.
 0x003F31C0	The data position is beyond the end of table.	数据位置超出表末尾.
+0X003F3228	Regular	常规
+0X003F3240	Platform ID error.	平台 ID 错误.
+0X003F3268	Encoding ID error.	编码 ID 错误.
+0X003F3290	Table size error.	表大小错误.
+0X003F32C0	The offset size is invalid. (offSize=%d)	偏移大小无效.(offSize=%d)
+0X003F3318	Operand error.	操作数错误.
+0X003F3340	The count of Name INDEX is not 1.	Name INDEX 的数量不是 1.
+0X003F3388	Operand type error.	操作数类型错误.
+0X003F33B0	The count of Top DICT INDEX is not 1.	Top DICT INDEX 的数量不是 1.
 0x003F3400	Illegal table location. EOF=0x%08x Table=0x%08x..0x%08x	表位置无效.EOF=0x%08x Table=0x%08x..0x%08x
+0X003F3470	Font type error.	字体类型错误.
 0x003F34A0	The number of fonts in the TTC file exceeded the limit.	TTC 文件中的字体数量超过上限.
 
 # ===== 系统要求错误 =====
 
+0X003F3510	Required table not exist.	必需的表不存在.
+0X003F36D0	Array segment is not allocated.	数组段未分配.
+0X003F3710	Array directory entry is not allocated.	数组目录项未分配.
+0X003F37A8	<No Name>	<无名称>
+0X003F4248	Illegal block size.	非法块大小.
+0X003F4270	Illegal segment size.	非法段大小.
+0X003F55C8	[APP0] Illegal signature. (%s)	[APP0] 非法签名.(%s)
+0X003F5610	[APP2] ICC chunk number is duplicated.	[APP2] ICC 块编号重复.
+0X003F5660	[APP2] ICC chunk ordinal error. (curord=%d, orgcnt=%d)	[APP2] ICC 块序号错误.(curord=%d, orgcnt=%d)
+0X003F56D0	[APP2] ICC chunk count mismatch. (curcnt=%d, orgcnt=%d)	[APP2] ICC 块数量不匹配.(curcnt=%d, orgcnt=%d)
+0X003F5750	[DQT] Unsupported precision. (Pq=%d)	[DQT] 不支持的精度.(Pq=%d)
+0X003F57A0	[DQT] Bad quantization table ID. (Tq=%d)	[DQT] 错误的量化表 ID.(Tq=%d)
+0X003F5800	[SOF] Bad sampling factor. (H=%d)	[SOF] 错误的采样因子.(H=%d)
+0X003F5850	[SOF] Bad sampling factor. (V=%d)	[SOF] 错误的采样因子.(V=%d)
+0X003F58A0	[SOF] Bad quantization table ID. (Tq=%d)	[SOF] 错误的量化表 ID.(Tq=%d)
+0X003F5900	[SOF] Unsupported number of image components. (Nf=%d)	[SOF] 不支持的图像分量数量.(Nf=%d)
+0X003F5970	[SOF] Unsupported sample precision. (P=%d)	[SOF] 不支持的采样精度.(P=%d)
+0X003F59D0	[DHT] Bad table class ID. (Tc=%d)	[DHT] 错误的表类别 ID.(Tc=%d)
+0X003F5A18	[DHT] Bad table ID. (Th=%d)	[DHT] 错误的表 ID.(Th=%d)
+0X003F5A50	[SOS] Bad bits range for baseline DCT. (ah=%d, al=%d)	[SOS] 基线 DCT 的位范围错误.(ah=%d, al=%d)
+0X003F5AC0	[SOS] Bad spectral range for baseline DCT. (ss=%d, se=%d)	[SOS] 基线 DCT 的频谱范围错误.(ss=%d, se=%d)
+0X003F5B40	[SOS] Bad spectral range for progressive DCT. (ss=%d, se=%d)	[SOS] 渐进式 DCT 的频谱范围错误.(ss=%d, se=%d)
+0X003F5BC0	[SOS] Bad bits range for successive approximation of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 逐次近似的位范围错误.(ah=%d, al=%d)
+0X003F5C70	[SOS] Bad bits range for spectral selection of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 频谱选择的位范围错误.(ah=%d, al=%d)
+0X003F5D10	[SOS] Bad DC huffman table ID. (Td=%d)	[SOS] 错误的 DC huffman ID.(Td=%d)
+0X003F5D60	[SOS] Bad AC huffman table ID. (Ta=%d)	[SOS] 错误的 AC huffman ID.(Ta=%d)
+0X003F5DB0	[SOS] Bad component ID. (ID=%d)	[SOS] 错误的组件 ID.(ID=%d)
+0X003F5DF0	Reached the end of file.	已到达文件末尾.
+0X003F5E28	Lost marker.	丢失标记.
 0x003F6330	The memory allocation granularity is not 65536.	系统内存分配单位不是 65536 字节,无法启动.
 0x003F6390	The system page size is not 4096.	系统页大小不是 4096 字节,无法启动.
 0x003E6BA0	This program requires Windows Vista or later.	此程序需要 Windows Vista 或更高版本.
@@ -1630,6 +1800,10 @@
 //0x003E6D50	System information initialization error.	系统信息初始化错误.
 //0x003E6DB0	Error handling module initialization error.	错误处理模块初始化错误.
 //0x003E6E08	Language customize error.	语言自定义错误.
+
+
+0X00506072	Translation	翻译
+0X005063D2	Translation	翻译
 
 
 # ===== FORCE WRITE =====

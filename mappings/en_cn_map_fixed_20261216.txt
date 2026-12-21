@@ -1272,18 +1272,18 @@
 0x0037D320	If the selection source is a layer folder, the folder must be visible.	区域提取源为图层组时,必须为可见状态.
 0x0037D3B0	This operation is including some invisible layers.	操作对象包含不可见图层时,无法进行此操作.
 0x0037D420	This operation does not apply to invisible layer.	无法对不可见图层进行此操作.
-0x0037D490	This folder is including some layers protected from modifying.	此文件夹内的图层被保护为无法编辑.
-0x0037D510	This folder is including some layers protected from layer move.	此文件夹内的图层被保护为无法移动.
-0X0037D590	This folder is including some layers protected from processing.	此文件夹包含受保护无法处理的图层.
-0x0037D610	This folder is including some layers protected from painting.	此文件夹内的图层被保护为无法绘制.
+0x0037D490	This folder is including some layers protected from modifying.	文件夹受保护,内的图层无法编辑.
+0x0037D510	This folder is including some layers protected from layer move.	文件夹受保护,内的图层无法移动.
+0X0037D590	This folder is including some layers protected from processing.	文件夹受保护,内的图层无法处理.
+0x0037D610	This folder is including some layers protected from painting.	文件夹受保护,内的图层无法绘制.
 0x0037D690	This operation is including some layers protected from modifying.	操作包含受保护为无法编辑的图层.
 0x0037D720	This operation is including some layers protected from layer move.	操作包含受保护为无法移动的图层.
 0X0037D7B0	This operation is including some layers protected from processing.	操作包含受保护而无法处理的图层.
 0x0037D840	This operation is including some layers protected from painting.	操作包含受保护为无法绘制的图层.
-0x0037D8D0	This layer is protected from modifying.	此图层被保护为无法编辑.
-0x0037D920	This layer is protected from layer move.	此图层被保护为无法移动.
-0X0037D980	This layer is protected from processing.	此图层受保护，无法处理.
-0x0037D9E0	This layer is protected from painting.	此图层被保护为无法绘制.
+0x0037D8D0	This layer is protected from modifying.	图层被保护为无法编辑.
+0x0037D920	This layer is protected from layer move.	图层被保护为无法移动.
+0X0037D980	This layer is protected from processing.	图层受保护而无法处理.
+0x0037D9E0	This layer is protected from painting.	图层被保护为无法绘制.
 0x0037DA30	A selection source layer is not specified.	未设置区域提取源的图层.
 0x0037DA90	There is no image to cut in the selection.	选区内没有可剪切的图像.
 0x0037DAE8	There is no image to operate.	没有处理对象的图像.

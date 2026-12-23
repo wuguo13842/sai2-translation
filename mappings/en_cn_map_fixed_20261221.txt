@@ -1265,6 +1265,8 @@
 0x0037CDF0	Recovered the remained history.	已恢复剩余的历史记录.
 0x0037CE30	The store location of history data and image thumbnails are changed to the following path.\nStarts SAI after the stored contents were moved.\n* The change of the store location is not applied for SAIv2 Preview.2017-07-29 or earlier.	历史记录及作业恢复用数据,图像缩略图的保存位置已更改为以下文件夹.\n移动已保存的数据后启动 SAI.\n* 保存位置的更改不适用于 2017-07-29 版以前的进度报告版.
 0x0037D000	Cannot shutdown or logoff while the transformation mode or the filter mode.\nPlease end the transformation mode or the filter mode and retry shutdown or logoff.	在执行图像变形或滤镜期间无法关机或注销.\n请结束图像变形或滤镜后重新关机或注销.
+0x0037D140	A valid saving folder is not selected.	未选择有效的保存文件夹.
+0x0037D190	The folder tree has not finished expanding.	文件夹树尚未完成展开.
 0x0037D1F0	This operation is invalid while the transformation mode or the filter mode.	在执行图像变形或滤镜期间无法进行此操作.
 0x0037D290	This operation does not apply to the scratch pad.	此操作不能用于便签簿.
 0x0037D300	This operation does not apply to this layer.	此操作不能用于当前图层.

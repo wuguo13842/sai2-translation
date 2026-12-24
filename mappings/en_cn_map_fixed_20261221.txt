@@ -1,3 +1,21 @@
+0x0036BAD0	btex	画笔纹理
+0x0036BAE0	scat	散布
+0x0036BAF0	bshp	笔刷形状
+0x0036BB00	brsl	笔毛
+//0x0036BB10	blot	涂抹（斑点）
+0x0036BB10	blot	涂抹
+0x0036BB20	ptex	纸张纹理
+0x0036BB30	tool	工具
+0x0036BB68	settings2	设置2
+0x0036BBE8	brushtex	画笔纹理
+0x0036BC00	scatter	散布
+0x0036BC10	brshape	笔刷形状
+0x0036BC20	bristle	笔毛
+0x0036BC30	blotmap	斑点图
+0x0036BC40	papertex	纸张纹理
+0x0036BC58	elemap	元素图
+0x0036BC68	toolink	工具墨水
+0x0036BC78	toolnrm	工具法线
 0X0036BDA8	yes	是
 0X0036BDFC	no	否
 0x0036CBA8	Open [Asset Manager] dialog.	打开[素材管理器]对话框.
@@ -1356,9 +1374,9 @@
 0x0037F970	Curve fitting is stopped because the number of control points reached the limit of 1000.	因为控制点数量达到上限 1000 个,形状匹配已中断.
 0x0037FA30	The depth of layer folders exceed the limit 10 level.	图层组层级数超过上限 10 层.
 0x0037FAA0	Found errors in some linework or shape layers.\nThe errors were corrected and the colors of the errored strokes and shapes were changed to red.	检测到部分图形类图层的数据异常.\n异常笔画或图形的参数已修正并改为红色.
-0x0037FBC0	The resolution is larger than limit 10000 pixels/cm.	画布打印分辨率超过上限 10000 pixels/cm.
-0x0037FC30	The resolution is larger than limit 25400 pixels/inch.	画布打印分辨率超过上限 25400 pixels/inch.
-0x0037FCA0	The resolution is not larger than 1 pixels/inch.	画布打印分辨率未达到 1 pixels/inch 以上.
+0x0037FBC0	The resolution is larger than limit 10000 pixels/cm.	画布打印分辨率超过上限 10000 像素/厘米.
+0x0037FC30	The resolution is larger than limit 25400 pixels/inch.	画布打印分辨率超过上限 25400 像素/厘米.
+0x0037FCA0	The resolution is not larger than 1 pixels/inch.	画布打印分辨率未达到 1 像素/厘米 以上.
 0x0037FD10	The number of vertical pixels is not larger than 1px.	画布垂直像素数未达到 1px 以上.
 0x0037FD80	The number of horizontal pixels is not larger than 1px.	画布水平像素数未达到 1px 以上.
 0x0037FDF0	The specified file is already existing. Do you overwrite this file?	已存在同名文件.是否覆盖?
@@ -1399,6 +1417,12 @@
 0x003BDCF0	Cannot create distination profile.	无法创建目标配置文件.
 0x003BDD38	Cannot open source profile.	无法打开源配置文件.
 0x003BDD70	Cannot load monitor profile. (err=%d path=%s)	无法加载显示器配置文件.(err=%d path=%s)
+0x003BE370	pixels/cm	像素/厘米
+0x003BE388	pixels/inch	像素/英寸
+0x003BE3A0	mm	毫米
+0x003BE3A8	cm	厘米
+0x003BE3B0	inches	英寸
+0x003BE3C0	pixels	像素
 0x003BEAB0	Installation Path of SAI to Import Settings : 	要导入设置的 SAI 安装路径 : 
 0x003BFF70	Error: Create mutex for exclusive execution of Ver.1.	错误: 无法创建用于 Ver.1 独占执行的互斥量.
 0x003C17E0	[The Store Location of History Data and Image File Thumbnails] in [Environment] page is not a path in a local drive.	[环境]页面中的[历史记录,恢复用数据,图像缩略图文件的保存位置]不是本地驱动器上的路径.
@@ -1548,6 +1572,10 @@
 
 0x003C9E98	Unknown	未知
 0x003CA020	ERROR	错误
+0x003CA040	Type=%d	类型=%d
+0x003CB470	VdiError(%08X): %s [vd=%s]	Vdi错误(%08X): %s [vd=%s]
+0x003CB4B0	FcbError(%08X): %s [vd=%s], [vf=%S]	Fcb错误(%08X): %s [vd=%s], [vf=%S]
+0x003CB500	FcbError(%08X): %s [vd=%s], [vf=%S] [secno=%d]	Fcb错误(%08X): %s [vd=%s], [vf=%S] [secno=%d]
 0x003CBC88	Syntax error.\n	语法错误.\n
 0x003CBE40	(Error)	（错误）
 0x003CBF30	The file extension is null.	文件扩展名为空.
@@ -1622,6 +1650,10 @@
 0x003E16E8	(null)	（空）
 0x003E1700	The dialog next level exceeded the limit.	对话框下一层级超过限制.
 0x003E1870	default	默认
+0x003E24F0	!!!! errcore() failed by exception !!!!\n	!!!! errcore() 异常失败 !!!!\n
+0x003E2550	SysError(0x%08X): %s	系统错误(0x%08X): %s
+0x003E2580	AppError: %s	App错误: %s
+0x003E25A0	InvError: %s	Inv错误: %s
 0x003E25C0	Cannot shutdown or logoff while a dialog box is opening.\nPlease close the dialog and retry shutdown or logoff.	对话框打开期间无法关机或注销.\n请关闭对话框后重新关机或注销.
 0x003E26A0	No(N)	否(N)
 0x003E26B0	Yes(Y)	是(Y)
@@ -1640,7 +1672,7 @@
 0x003E29F8	An unknown error has occurred.	发生了未知错误.
 0x003E3C40	OK(O)	确定(O)
 
-// 属性/配置错误(内部配置解析,不建议翻译)
+// ===== 属性/配置错误（内部配置解析，不建议翻译） =====
 //0x003E60E0	Illegal length of the property name.	属性名称长度非法.
 //0x003E6130	Data size is larger than 65535Bytes.	数据大小超过 65535 字节.
 //0x003E6180	Invalid property set.	属性集无效.
@@ -1651,7 +1683,7 @@
 //0x003E62B0	Equal sign not found.	未找到等号.
 //0x003E62E0	Value name not found.	未找到值名称.
 
-// 内存管理错误(开发者调试信息,不建议翻译)
+// ===== 内存管理错误（开发者调试信息，不建议翻译） =====
 //0x003D94E0	%p pointed outside of valid virtual address space.	%p 指向有效虚拟地址空间之外.
 //0x003D9548	%p has not LBI.	%p 没有 LBI.
 //0x003D9568	%p has not VTE.	%p 没有 VTE.
@@ -1676,6 +1708,7 @@
 
 # ===== 文件格式 / 字体 / 虚拟磁盘错误 =====
 
+# ----- 用户可见文件/字体错误（建议翻译） -----
 0x003E2A40	[JPG File] The file size exceeds the limit of 2GB.	[JPG 文件] 文件大小超过 2GB 上限.
 0x003E2AB0	[BMP File] Illegal component mask.	[BMP 文件] 通道掩码无效.
 0x003E2B00	[BMP File] Unsupported palette mode.	[BMP 文件] 不支持的调色板模式.
@@ -1696,6 +1729,8 @@
 0x003E3010	[TTfont] The data size exceeded the read buffer size.	[TTfont] 数据超过读取缓冲区.
 0x003E3080	[TTfont] Fonts with a file size exceeding 256MB are not supported.	[TTfont] 不支持文件超过 256MB 的字体.
 0x003E3110	[TTfont] The font file is unsupported.	[TTfont] 不支持字体格式.
+
+# ----- 虚拟文件/虚拟磁盘底层错误（不建议翻译） -----
 //0x003E3160	[Vdfile] The file pointer reached the end of file.	[Vdfile] 已到文件末尾(指针).
 //0x003E31D0	[Vdfile] The file pointer cannot be set to the specified position.	[Vdfile] 无法将文件指针设置到指定位置.
 //0x003E3260	[Vdfile] The file is already opened.	[Vdfile] 文件已打开.
@@ -1716,6 +1751,8 @@
 //0x003E3728	[Vdisk] Bad sector number.	[Vdisk] 扇区号错误.
 //0x003E3760	[Vdisk] Bad sector size.	[Vdisk] 扇区大小错误.
 //0x003E37A0	[Vdisk] The operation canceled in the error state.	[Vdisk] 在错误状态下取消了操作.
+
+# ----- 设置/通用错误（用户可见，建议翻译） -----
 0x003E3810	[Settings] The end of section is incorrect.	[设置] 节结束位置不正确.
 0x003E3868	[Settings] Syntax error.	[设置] 语法错误.
 0x003E38A0	The number of characters has reached the limit.	字符数已达到上限.
@@ -1723,11 +1760,51 @@
 0x003E3958	Internal error.	程序内部状态发生异常.
 0x003E3978	Insufficient memory.	内存不足.
 
-# ===== 字体表读取错误 =====
+# ===== 字体表读取/底层解析错误（不建议翻译） =====
 
-0x003E6070	Terminal	终端
-0x003E99B8	<Error>	<错误>
+//0x003E6AD8	FileError(%d): %s [%s]	文件错误(%d): %s [%s]
+//0x003E6B08	AfioError(%d): %s %016I64X %s	Afio错误(%d): %s %016I64X %s
+//0x003E6B50	AfioError(%d): %s %016I64X-%016I64X %s	Afio错误(%d): %s %016I64X-%016I64X %s
+//0x003E6BA0	WriteFile	写文件
+//0x003E6BB8	ReadFile	读文件
+//0x003E6BD0	SetEndOfFile	设置文件结束
+//0x003E6BF0	SetFilePointerEx	设置文件指针
+//0x003E6FC0	locale	区域设置
+//0x003E6FD0	lang	语言
+//0x003E99B8	<Error>	<错误>
+//0x003E99C8	<lib> is null.	<lib> 为空.
+//0x003E99E8	<item> is null.	<item> 为空.
+//0x003E9A08	<enumlib> is null.	<enumlib> 为空.
+//0x003E9A30	<itemarray> is null.	<itemarray> 为空.
+//0x003E9A60	<link> is null.	<link> 为空.
+//0x003E9B70	<folder> is null.	<folder> 为空.
+//0x003E9B98	<parent> is null.	<parent> 为空.
+//0x003EA868	Illegal sector size.	非法扇区大小.
+//0x003F3280	File pointer exceeded 32bit range.	文件指针超出 32 位范围.
+//0x003F32D0	The data read range is outside the table range.	数据读取范围超出表范围.
+//0x003F3330	The data position is beyond the end of table.	数据位置超出表末尾.
+//0x003F33B0	Platform ID error.	平台 ID 错误.
+//0x003F33D8	Encoding ID error.	编码 ID 错误.
+//0x003F3400	Table size error.	表大小错误.
+//0x003F3430	The offset size is invalid. (offSize=%d)	偏移大小无效.(offSize=%d)
+//0x003F3488	Operand error.	操作数错误.
+//0x003F34B0	The count of Name INDEX is not 1.	Name INDEX 的数量不是 1.
+//0x003F34F8	Operand type error.	操作数类型错误.
+//0x003F3520	The count of Top DICT INDEX is not 1.	Top DICT INDEX 的数量不是 1.
+//0x003F3570	Illegal table location. EOF=0x%08x Table=0x%08x..0x%08x	表位置无效.EOF=0x%08x Table=0x%08x..0x%08x
+//0x003F35E0	Font type error.	字体类型错误.
+//0x003F3610	The number of fonts in the TTC file exceeded the limit.	TTC 文件中的字体数量超过上限.
+//0x003F3680	Required table not exist.	必需的表不存在.
+//0x003F3840	Array segment is not allocated.	数组段未分配.
+//0x003F3880	Array directory entry is not allocated.	数组目录项未分配.
+//0x003F43B8	Illegal block size.	非法块大小.
+//0x003F43E0	Illegal segment size.	非法段大小.
+
+# ===== 配置/操作错误提示（用户可见，建议翻译） =====
+
 0x003E9E50	Cannot open the font file of "%s".	无法打开"%s"的字体文件.
+0x003E9E98	microsoft device	Microsoft 设备
+0x003EA1A8	eraser	擦除工具
 0x003EA2B0	Cannot open any pen tablet device.	无法打开任何数位板设备.
 0x003EA3B0	Parent element has columns but the callee does not specified column id.	父元素有列，但被调用方未指定列 ID.
 0x003EA440	Column id is small than previous element.	列 ID 小于前一个元素.
@@ -1742,70 +1819,130 @@
 0x003EA700	Parent element must not be inline list.	父元素不能是内联列表.
 0x003EA750	Parent element is not single line.	父元素不是单行.
 0x003EA798	Resize target is invalid.	调整大小目标无效.
-0x003EA868	Illegal sector size.	非法扇区大小.
 0x003EAAE8	Barrel Switch	笔杆开关
 0x003EAB08	Tip Switch	笔尖开关
-0x003F3280	File pointer exceeded 32bit range.	文件指针超出 32 位范围.
-0x003F32D0	The data read range is outside the table range.	数据读取范围超出表范围.
-0x003F3330	The data position is beyond the end of table.	数据位置超出表末尾.
 0x003F3398	Regular	常规
-0x003F33B0	Platform ID error.	平台 ID 错误.
-0x003F33D8	Encoding ID error.	编码 ID 错误.
-0x003F3400	Table size error.	表大小错误.
-0x003F3430	The offset size is invalid. (offSize=%d)	偏移大小无效.(offSize=%d)
-0x003F3488	Operand error.	操作数错误.
-0x003F34B0	The count of Name INDEX is not 1.	Name INDEX 的数量不是 1.
-0x003F34F8	Operand type error.	操作数类型错误.
-0x003F3520	The count of Top DICT INDEX is not 1.	Top DICT INDEX 的数量不是 1.
-0x003F3570	Illegal table location. EOF=0x%08x Table=0x%08x..0x%08x	表位置无效.EOF=0x%08x Table=0x%08x..0x%08x
-0x003F35E0	Font type error.	字体类型错误.
-0x003F3610	The number of fonts in the TTC file exceeded the limit.	TTC 文件中的字体数量超过上限.
-
-# ===== 系统要求错误 =====
-
-0x003F3680	Required table not exist.	必需的表不存在.
-0x003F3840	Array segment is not allocated.	数组段未分配.
-0x003F3880	Array directory entry is not allocated.	数组目录项未分配.
 0x003F3918	<No Name>	<无名称>
-0x003F43B8	Illegal block size.	非法块大小.
-0x003F43E0	Illegal segment size.	非法段大小.
-0x003F5748	[APP0] Illegal signature. (%s)	[APP0] 非法签名.(%s)
-0x003F5790	[APP2] ICC chunk number is duplicated.	[APP2] ICC 块编号重复.
-0x003F57E0	[APP2] ICC chunk ordinal error. (curord=%d, orgcnt=%d)	[APP2] ICC 块序号错误.(curord=%d, orgcnt=%d)
-0x003F5850	[APP2] ICC chunk count mismatch. (curcnt=%d, orgcnt=%d)	[APP2] ICC 块数量不匹配.(curcnt=%d, orgcnt=%d)
-0x003F58D0	[DQT] Unsupported precision. (Pq=%d)	[DQT] 不支持的精度.(Pq=%d)
-0x003F5920	[DQT] Bad quantization table ID. (Tq=%d)	[DQT] 错误的量化表 ID.(Tq=%d)
-0x003F5980	[SOF] Bad sampling factor. (H=%d)	[SOF] 错误的采样因子.(H=%d)
-0x003F59D0	[SOF] Bad sampling factor. (V=%d)	[SOF] 错误的采样因子.(V=%d)
-0x003F5A20	[SOF] Bad quantization table ID. (Tq=%d)	[SOF] 错误的量化表 ID.(Tq=%d)
-0x003F5A80	[SOF] Unsupported number of image components. (Nf=%d)	[SOF] 不支持的图像分量数量.(Nf=%d)
-0x003F5AF0	[SOF] Unsupported sample precision. (P=%d)	[SOF] 不支持的采样精度.(P=%d)
-0x003F5B50	[DHT] Bad table class ID. (Tc=%d)	[DHT] 错误的表类别 ID.(Tc=%d)
-0x003F5B98	[DHT] Bad table ID. (Th=%d)	[DHT] 错误的表 ID.(Th=%d)
-0x003F5BD0	[SOS] Bad bits range for baseline DCT. (ah=%d, al=%d)	[SOS] 基线 DCT 的位范围错误.(ah=%d, al=%d)
-0x003F5C40	[SOS] Bad spectral range for baseline DCT. (ss=%d, se=%d)	[SOS] 基线 DCT 的频谱范围错误.(ss=%d, se=%d)
-0x003F5CC0	[SOS] Bad spectral range for progressive DCT. (ss=%d, se=%d)	[SOS] 渐进式 DCT 的频谱范围错误.(ss=%d, se=%d)
-0x003F5D40	[SOS] Bad bits range for successive approximation of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 逐次近似的位范围错误.(ah=%d, al=%d)
-0x003F5DF0	[SOS] Bad bits range for spectral selection of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 频谱选择的位范围错误.(ah=%d, al=%d)
-0x003F5E90	[SOS] Bad DC huffman table ID. (Td=%d)	[SOS] 错误的 DC huffman ID.(Td=%d)
-0x003F5EE0	[SOS] Bad AC huffman table ID. (Ta=%d)	[SOS] 错误的 AC huffman ID.(Ta=%d)
-0x003F5F30	[SOS] Bad component ID. (ID=%d)	[SOS] 错误的组件 ID.(ID=%d)
-0x003F5F70	Reached the end of file.	已到达文件末尾.
-0x003F5FA8	Lost marker.	丢失标记.
-0x003F64B0	The memory allocation granularity is not 65536.	系统内存分配单位不是 65536 字节,无法启动.
-0x003F6510	The system page size is not 4096.	系统页大小不是 4096 字节,无法启动.
-0x003E6D10	This program requires Windows Vista or later.	此程序需要 Windows Vista 或更高版本.
+
+# ===== 系统要求 / 系统初始化 / CRT 运行时（系统/底层，不建议翻译） =====
+
+//0x003F64B0	The memory allocation granularity is not 65536.	系统内存分配单位不是 65536 字节,无法启动.
+//0x003F6510	The system page size is not 4096.	系统页大小不是 4096 字节,无法启动.
+//0x003E6D10	This program requires Windows Vista or later.	此程序需要 Windows Vista 或更高版本.
 //0x003E6D70	Custom library initialization error.	自定义库初始化错误.
 //0x003E6DC0	System COM library initialization error.	系统 COM 库初始化错误.
 //0x003E6E20	System identifier acquisition error.	系统标识符获取错误.
-0x003E6E70	This computer does not support SSE4.1.	此计算机不支持 SSE4.1.
+//0x003E6E70	This computer does not support SSE4.1.	此计算机不支持 SSE4.1.
 //0x003E6EC0	System information initialization error.	系统信息初始化错误.
 //0x003E6F20	Error handling module initialization error.	错误处理模块初始化错误.
 //0x003E6F78	Language customize error.	语言自定义错误.
+//0x003F8378	runtime error 	运行时错误 
+//0x003F83A0	TLOSS error\r\n	TLOSS 错误\r\n
+//0x003F83C0	SING error\r\n	SING 错误\r\n
+//0x003F83E0	DOMAIN error\r\n	DOMAIN 错误\r\n
+//0x003F8400	R6033\r\n- Attempt to use MSIL code from this assembly during native code initialization\nThis indicates a bug in your application. It is most likely the result of calling an MSIL-compiled (/clr) function from a native constructor or from DllMain.\r\n	R6033\r\n- 尝试在本机代码初始化期间使用此程序集中的 MSIL 代码\n这表明应用程序存在缺陷.最可能的原因是在本机构造函数或 DllMain 中调用了以 MSIL 编译 (/clr) 的函数.\r\n
+//0x003F85F0	R6032\r\n- not enough space for locale information\r\n	R6032\r\n- 区域设置信息空间不足\r\n
+//0x003F8660	R6031\r\n- Attempt to initialize the CRT more than once.\nThis indicates a bug in your application.\r\n	R6031\r\n- 尝试多次初始化 CRT.\n这表明应用程序存在缺陷.\r\n
+//0x003F8728	R6030\r\n- CRT not initialized\r\n	R6030\r\n- CRT 未初始化\r\n
+//0x003F8770	R6028\r\n- unable to initialize heap\r\n	R6028\r\n- 无法初始化堆\r\n
+//0x003F87C0	R6027\r\n- not enough space for lowio initialization\r\n	R6027\r\n- 低级 I/O 初始化空间不足\r\n
+//0x003F8830	R6026\r\n- not enough space for stdio initialization\r\n	R6026\r\n- 标准 I/O 初始化空间不足\r\n
+//0x003F88A0	R6025\r\n- pure virtual function call\r\n	R6025\r\n- 纯虚函数调用\r\n
+//0x003F8960	R6019\r\n- unable to open console device\r\n	R6019\r\n- 无法打开控制台设备\r\n
+//0x003F89C0	R6018\r\n- unexpected heap error\r\n	R6018\r\n- 意外的堆错误\r\n
+//0x003F8A10	R6017\r\n- unexpected multithread lock error\r\n	R6017\r\n- 意外的多线程锁错误\r\n
+//0x003F8A70	R6016\r\n- not enough space for thread data\r\n	R6016\r\n- 线程数据空间不足\r\n
+//0x003F8AD0	R6010\r\n- abort() has been called\r\n	R6010\r\n- 已调用 abort()\n
+//0x003F8B20	R6009\r\n- not enough space for environment\r\n	R6009\r\n- 环境空间不足\r\n
+//0x003F8B80	R6008\r\n- not enough space for arguments\r\n	R6008\r\n- 参数空间不足\r\n
+//0x003F8BE0	R6002\r\n- floating point support not loaded\r\n	R6002\r\n- 浮点支持未加载\r\n
 
+# ===== 日期/本地化/通用 UI/颜色配置（建议翻译） =====
 
+0x003F7E1C	PM	下午
+0x003F7E24	AM	上午
+0x003F7E30	December	十二月
+0x003F7E48	November	十一月
+0x003F7E60	October	十月
+0x003F7E70	September	九月
+0x003F7E88	August	八月
+0x003F7E98	July	七月
+0x003F7EA8	June	六月
+0x003F7EB8	April	四月
+0x003F7EC8	March	三月
+0x003F7ED8	February	二月
+0x003F7EF0	January	一月
+0x003F7F00	Dec	12月
+0x003F7F08	Nov	11月
+0x003F7F10	Oct	10月
+0x003F7F18	Sep	9月
+0x003F7F20	Aug	8月
+0x003F7F28	Jul	7月
+0x003F7F30	Jun	6月
+0x003F7F38	May	5月
+0x003F7F40	Apr	4月
+0x003F7F48	Mar	3月
+0x003F7F50	Feb	2月
+0x003F7F58	Jan	1月
+0x003F7F60	Saturday	星期六
+0x003F7F78	Friday	星期五
+0x003F7F88	Thursday	星期四
+0x003F7FA0	Wednesday	星期三
+0x003F7FB8	Tuesday	星期二
+0x003F7FC8	Monday	星期一
+0x003F7FD8	Sunday	星期日
+0x003F7FE8	Sat	周六
+0x003F7FF0	Fri	周五
+0x003F7FF8	Thu	周四
+0x003F8000	Wed	周三
+0x003F8008	Tue	周二
+0x003F8010	Mon	周一
+0x003F8018	Sun	周日
+0x003F8DF8	<program name unknown>	<程序名未知>
+0x003F8E28	Runtime Error!\n\nProgram: 	运行时错误！\n\n程序： 
+0x00480F50	No copyright, use freely	无版权，可自由使用
+0x00480FA0	RGB built-in	内置 RGB
+0x00480FC0	gray built-in	内置 灰度
+0x00480FE0	Linearization built-in	内置 线性化
+0x00481088	ink-limiting built-in	内置 墨量限制
+0x004810D0	Lab identity built-in	内置 Lab 恒等
+0x00481130	XYZ identity built-in	内置 XYZ 恒等
+0x00481160	sRGB built-in	内置 sRGB
+0x00481180	BCHS built-in	内置 BCHS
+0x004811A0	NULL profile built-in	内置 NULL 配置文件
+0x004811D0	Named color devicelink	命名颜色设备链接
+0x00481200	devicelink	设备链接
 0x00506272	Translation	翻译
 0x005065D2	Translation	翻译
+
+# ===== 不确定/需人工确认（暂按注释处理） =====
+
+//0x003E6070	Terminal	终端
+//0x003E6648	memory	内存
+//0x003EA198	puck	数位板定位器（puck）
+//0x003F5748	[APP0] Illegal signature. (%s)	[APP0] 非法签名.(%s)
+//0x003F5790	[APP2] ICC chunk number is duplicated.	[APP2] ICC 块编号重复.
+//0x003F57E0	[APP2] ICC chunk ordinal error. (curord=%d, orgcnt=%d)	[APP2] ICC 块序号错误.(curord=%d, orgcnt=%d)
+//0x003F5850	[APP2] ICC chunk count mismatch. (curcnt=%d, orgcnt=%d)	[APP2] ICC 块数量不匹配.(curcnt=%d, orgcnt=%d)
+//0x003F58D0	[DQT] Unsupported precision. (Pq=%d)	[DQT] 不支持的精度.(Pq=%d)
+//0x003F5920	[DQT] Bad quantization table ID. (Tq=%d)	[DQT] 错误的量化表 ID.(Tq=%d)
+//0x003F5980	[SOF] Bad sampling factor. (H=%d)	[SOF] 错误的采样因子.(H=%d)
+//0x003F59D0	[SOF] Bad sampling factor. (V=%d)	[SOF] 错误的采样因子.(V=%d)
+//0x003F5A20	[SOF] Bad quantization table ID. (Tq=%d)	[SOF] 错误的量化表 ID.(Tq=%d)
+//0x003F5A80	[SOF] Unsupported number of image components. (Nf=%d)	[SOF] 不支持的图像分量数量.(Nf=%d)
+//0x003F5AF0	[SOF] Unsupported sample precision. (P=%d)	[SOF] 不支持的采样精度.(P=%d)
+//0x003F5B50	[DHT] Bad table class ID. (Tc=%d)	[DHT] 错误的表类别 ID.(Tc=%d)
+//0x003F5B98	[DHT] Bad table ID. (Th=%d)	[DHT] 错误的表 ID.(Th=%d)
+//0x003F5BD0	[SOS] Bad bits range for baseline DCT. (ah=%d, al=%d)	[SOS] 基线 DCT 的位范围错误.(ah=%d, al=%d)
+//0x003F5C40	[SOS] Bad spectral range for baseline DCT. (ss=%d, se=%d)	[SOS] 基线 DCT 的频谱范围错误.(ss=%d, se=%d)
+//0x003F5CC0	[SOS] Bad spectral range for progressive DCT. (ss=%d, se=%d)	[SOS] 渐进式 DCT 的频谱范围错误.(ss=%d, se=%d)
+//0x003F5D40	[SOS] Bad bits range for successive approximation of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 逐次近似的位范围错误.(ah=%d, al=%d)
+//0x003F5DF0	[SOS] Bad bits range for spectral selection of progressive DCT. (ah=%d, al=%d)	[SOS] 渐进式 DCT 频谱选择的位范围错误.(ah=%d, al=%d)
+//0x003F5E90	[SOS] Bad DC huffman table ID. (Td=%d)	[SOS] 错误的 DC huffman ID.(Td=%d)
+//0x003F5EE0	[SOS] Bad AC huffman table ID. (Ta=%d)	[SOS] 错误的 AC huffman ID.(Ta=%d)
+//0x003F5F30	[SOS] Bad component ID. (ID=%d)	[SOS] 错误的组件 ID.(ID=%d)
+//0x003F5F70	Reached the end of file.	已到达文件末尾.
+//0x003F5FA8	Lost marker.	丢失标记.
 
 
 # ===== FORCE WRITE =====

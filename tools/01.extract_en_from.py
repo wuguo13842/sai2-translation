@@ -30,7 +30,7 @@ def is_printable_en(c):
 
 def escape_tsv(s):
     # tab 必须转义，否则会和 TSV 的列分隔符撞车，04 反查时英文列被截断
-    return s.replace('\t', '\\t').replace('\n', '\\n').replace('\r', '')
+    return s.replace('\t', '\\t').replace('\n', '\\n').replace('\r', '\\r')
 
 def is_letter(c):
     return ('a' <= c <= 'z') or ('A' <= c <= 'Z')

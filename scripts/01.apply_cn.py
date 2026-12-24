@@ -249,7 +249,7 @@ def is_english(s):
 # 英文字段内若含 tab，07 会转义成字面 \t；含换行转义成 \n。01 读取时用本函数还原。
 def unescape_field(s):
     """还原 07 输出的转义：字面 \\t / \\n → 真 tab / 换行。"""
-    return s.replace('\\t', '\t').replace('\\n', '\n')
+    return s.replace('\\t', '\t').replace('\\r', '\r').replace('\\n', '\n')
 
 
 # ===== 搜索独立 UTF-16LE 字符串的文件偏移，作为自动分配范围的锚点 =====
@@ -636,22 +636,44 @@ not_found = 0
 skip_list = []
 notfound_list = []
 
-for off, en_s, cn_s in pairs:
-    en_bytes = en_s.encode('utf-16-le')
-    cn_bytes = cn_s.encode('utf-16-le')
+# 三种换行形态：原样 → 全 LF → 全 CRLF，按顺序试，命中即停
+_TF = (
+    ('原样',   lambda s: s),
+    ('全LF',   lambda s: s.replace('\r\n', '\n')),
+    ('全CRLF', lambda s: s.replace('\r\n', '\n').replace('\n', '\r\n')),
+)
 
-    if off + len(en_bytes) <= len(new_data) and bytes(new_data[off:off+len(en_bytes)]) == en_bytes:
-        pos = off
-    else:
-        all_pos = find_all_bytes(new_data, en_bytes)
-        valid = [p for p in all_pos if is_standalone_wstr(new_data, p, len(en_bytes))]
-        if not valid:
-            if all_pos:
-                print(f"⚠️ 0x{off:08X} {en_s!r}: 找到 {len(all_pos)} 处但均非独立字符串，跳过")
-            not_found += 1
-            notfound_list.append((off, en_s, cn_s))
-            continue
-        pos = min(valid, key=lambda p: abs(p - off)) if len(valid) > 1 else valid[0]
+for off, en_s, cn_s in pairs:
+    matched_name = None
+    matched_tf = None
+    en_bytes = None
+    pos = None
+
+    # 依次用三种形态去匹配
+    for name, tf in _TF:
+        cur_bytes = tf(en_s).encode('utf-16-le')
+
+        # 1) 先试原地址是否正好就是这段字节
+        if off + len(cur_bytes) <= len(new_data) and bytes(new_data[off:off+len(cur_bytes)]) == cur_bytes:
+            pos, matched_name, matched_tf, en_bytes = off, name, tf, cur_bytes
+            break
+
+        # 2) 原地址对不上，就在全文件里搜独立字符串
+        all_pos = find_all_bytes(new_data, cur_bytes)
+        valid = [p for p in all_pos if is_standalone_wstr(new_data, p, len(cur_bytes))]
+        if valid:
+            pos = min(valid, key=lambda p: abs(p - off)) if len(valid) > 1 else valid[0]
+            matched_name, matched_tf, en_bytes = name, tf, cur_bytes
+            break
+
+    if matched_tf is None:
+        # 三种形态都没命中 —— 走原来的「未找到」处理
+        not_found += 1
+        notfound_list.append((off, en_s, cn_s))
+        continue
+
+    # 中文用同一种换行形态写入
+    cn_bytes = matched_tf(cn_s).encode('utf-16-le')
 
     if len(cn_bytes) <= len(en_bytes):
         new_data[pos:pos+len(cn_bytes)] = cn_bytes
